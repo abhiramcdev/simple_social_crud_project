@@ -1,0 +1,20 @@
+from pydantic import BaseModel
+from fastapi_users import schemas
+import uuid
+
+class CreatePost(BaseModel):
+    title: str
+    content: str
+
+class CreateResponse(BaseModel):
+    title: str
+    content: str
+
+class UserRead(schemas.BaseUser[uuid.UUID]):
+    pass
+
+class UserCreate(schemas.BaseUserCreate):
+    pass
+
+class UserUpdate(schemas.BaseUserUpdate):
+    pass
